@@ -28,6 +28,6 @@ public class CreateTaskRequest {
     public String getPriority() { return priority; }
     public void setPriority(String priority) { this.priority = priority; }
 
-    public String getDueDate() { return dueDate != null ? dueDate.toString() : null; }
+    public LocalDate getDueDate() { return dueDate; }
     public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
 }
