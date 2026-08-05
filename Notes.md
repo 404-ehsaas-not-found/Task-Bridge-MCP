@@ -54,3 +54,18 @@
   - Invalid projectId on task creation -> 500 (raw stack trace, to be
     cleaned up with a global exception handler in Phase 5) — expected for now
 - Full CRUD chain (controller -> service -> repository -> Postgres) verified end-to-end
+
+## Day 3 (continued) — Unit tests, Phase 1 complete
+- Added ProjectServiceTest and TaskServiceTest using JUnit 5 + Mockito
+- Mocked repositories to test service logic in isolation, no real DB involved
+- Covered: successful creation, not-found exceptions, status filtering branching,
+  and verified save() is never called when validation fails (createTask with
+  a nonexistent projectId)
+- All tests passing (exit code 0)
+
+### Phase 1 complete
+- Full CRUD over REST for projects and tasks
+- Postgres persistence via Flyway-managed schema
+- Manually verified via Postman (8 scenarios, all passing)
+- Automated unit test coverage for service layer logic
+- Next: Phase 2 — GitHub API integration
