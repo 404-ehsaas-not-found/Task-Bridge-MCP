@@ -41,3 +41,16 @@
   (@NotBlank, @NotNull) — validation will activate once wired into controllers
 - Next: service layer (TaskService, ProjectService) — business logic and
   entity <-> DTO mapping
+
+## Day 3 — Service layer, controllers, manual testing
+- Added ProjectService and TaskService (constructor injection, entity<->DTO mapping)
+- Added ProjectController and TaskController (thin, delegate-only)
+- Manually tested all endpoints in Postman:
+  - Create/list projects — working
+  - Create task (status defaults to TODO via @PrePersist) — working
+  - List tasks by project, filter by status — working
+  - Update task status (updatedAt refreshes via @PreUpdate) — working
+  - Validation: missing required field -> 400 — working
+  - Invalid projectId on task creation -> 500 (raw stack trace, to be
+    cleaned up with a global exception handler in Phase 5) — expected for now
+- Full CRUD chain (controller -> service -> repository -> Postgres) verified end-to-end
